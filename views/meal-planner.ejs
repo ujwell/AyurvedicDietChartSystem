@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Weekly Meal Planner | AyurVeda</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <a href="/" class="sidebar-logo">🌿 AyurVeda</a>
+
+        <p class="sidebar-subtitle">
+            Your Wellness Companion
+        </p>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="/dashboard">🏠 Dashboard</a>
+
+            <a href="/profile">👤 My Profile</a>
+
+            <a href="/bmi">⚖️ BMI Calculator</a>
+
+            <a href="/dosha">🌿 Dosha Assessment</a>
+
+            <a href="/diet-chart">🥗 My Diet Chart</a>
+
+            <a href="/meal-planner" class="active">
+                📅 Meal Planner
+            </a>
+
+            <a href="/saved-charts">📋 Saved Charts</a>
+
+        </div>
+
+        <form action="/logout"
+              method="POST"
+              class="logout-form">
+
+            <button type="submit">🚪 Logout</button>
+
+        </form>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h2>Weekly Meal Planner</h2>
+
+                <p>Plan your meals for a healthier week.</p>
+
+            </div>
+
+            <div class="user-info">
+
+                <div class="avatar">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+
+                <span><%= user.name %></span>
+
+            </div>
+
+        </header>
+
+        <!-- Welcome Banner -->
+
+        <section class="welcome-banner">
+
+            <span>📅 YOUR WEEKLY WELLNESS JOURNEY</span>
+
+            <h1>Personalized Weekly Meal Plan</h1>
+
+            <p>
+                Seven days of Ayurvedic-inspired meals
+                tailored to your lifestyle and wellness goals.
+            </p>
+
+        </section>
+
+        <% if (message) { %>
+
+            <div class="diet-warning">
+
+                <h2>⚠️ Profile Information Required</h2>
+
+                <p><%= message %></p>
+
+                <div class="diet-actions">
+
+                    <a href="/profile" class="diet-button">
+                        Complete Profile
+                    </a>
+
+                    <a href="/dosha" class="diet-button">
+                        Take Dosha Assessment
+                    </a>
+
+                </div>
+
+            </div>
+
+        <% } %>
+
+        <% if (plan) { %>
+
+            <!-- Nutrition Overview -->
+
+            <h2 class="dashboard-section-title">
+                Your Weekly Nutrition Overview
+            </h2>
+
+            <div class="nutrition-grid">
+
+                <div class="nutrition-card">
+
+                    <span class="nutrition-icon">🌿</span>
+
+                    <p>Dominant Dosha</p>
+
+                    <h2><%= plan.dosha %></h2>
+
+                    <small>Ayurvedic Constitution</small>
+
+                </div>
+
+                <div class="nutrition-card">
+
+                    <span class="nutrition-icon">⚖️</span>
+
+                    <p>Body Mass Index</p>
+
+                    <h2><%= plan.bmi %></h2>
+
+                    <small>BMI Score</small>
+
+                </div>
+
+                <div class="nutrition-card">
+
+                    <span class="nutrition-icon">🔥</span>
+
+                    <p>Daily Calorie Target</p>
+
+                    <h2><%= plan.calories ?? "N/A" %></h2>
+
+                    <small>Estimated kcal/day</small>
+
+                </div>
+
+                <div class="nutrition-card">
+
+                    <span class="nutrition-icon">📅</span>
+
+                    <p>Weekly Meal Schedule</p>
+
+                    <h2>42</h2>
+
+                    <small>6 meal slots × 7 days</small>
+
+                </div>
+
+            </div>
+
+            <div class="diet-preferences">
+
+                <div>
+
+                    <span>🎯 HEALTH GOAL</span>
+
+                    <h3><%= plan.healthGoal %></h3>
+
+                </div>
+
+                <div>
+
+                    <span>🥗 DIETARY PREFERENCE</span>
+
+                    <h3><%= plan.dietaryPreference %></h3>
+
+                </div>
+
+                <div>
+
+                    <span>🏃 ACTIVITY LEVEL</span>
+
+                    <h3><%= plan.activityLevel %></h3>
+
+                </div>
+
+            </div>
+
+            <!-- Day Selection -->
+
+            <h2 class="dashboard-section-title">
+                Select Your Day
+            </h2>
+
+            <p class="diet-description">
+                Choose a day to explore your meal schedule.
+            </p>
+
+            <div class="week-selector">
+
+                <% plan.weeklyPlan.forEach((day, index) => { %>
+
+                    <button
+                        type="button"
+                        class="day-button <%= index === 0 ? 'selected' : '' %>"
+                        data-day="<%= index %>"
+                        aria-pressed="<%= index === 0 ? 'true' : 'false' %>">
+
+                        <span>DAY <%= index + 1 %></span>
+
+                        <strong><%= day.day %></strong>
+
+                    </button>
+
+                <% }) %>
+
+            </div>
+
+            <!-- Daily Meal Panels -->
+
+            <% plan.weeklyPlan.forEach((day, index) => { %>
+
+                <section
+                    class="day-panel <%= index === 0 ? 'visible' : '' %>"
+                    id="day-<%= index %>">
+
+                    <div class="day-panel-heading">
+
+                        <div>
+
+                            <h2><%= day.day %>'s Meal Plan</h2>
+
+                            <p>
+                                Your personalized daily meal schedule.
+                            </p>
+
+                        </div>
+
+                        <div class="daily-calorie-badge">
+
+                            🔥 <%= day.calories ?? "N/A" %> kcal target
+
+                        </div>
+
+                    </div>
+
+                    <div class="meal-grid">
+
+                        <% day.meals.forEach(meal => { %>
+
+                            <article class="meal-card">
+
+                                <div class="meal-card-top">
+
+                                    <div class="meal-icon">
+                                        <%= meal.icon %>
+                                    </div>
+
+                                    <span class="meal-time">
+                                        <%= meal.time %>
+                                    </span>
+
+                                </div>
+
+                                <h3><%= meal.title %></h3>
+
+                                <p><%= meal.food %></p>
+
+                            </article>
+
+                        <% }) %>
+
+                    </div>
+
+                </section>
+
+            <% }) %>
+
+            <!-- Weekly Overview Table -->
+
+            <h2 class="dashboard-section-title">
+                Complete Weekly Overview
+            </h2>
+
+            <p class="diet-description">
+                Your entire week at a glance.
+            </p>
+
+            <div class="weekly-table-wrapper">
+
+                <table class="weekly-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Day</th>
+
+                            <th>Breakfast</th>
+
+                            <th>Mid-Morning</th>
+
+                            <th>Lunch</th>
+
+                            <th>Evening Snack</th>
+
+                            <th>Dinner</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <% plan.weeklyPlan.forEach(day => { %>
+
+                            <tr>
+
+                                <td>
+                                    <strong><%= day.day %></strong>
+                                </td>
+
+                                <% day.meals.slice(1).forEach(meal => { %>
+
+                                    <td><%= meal.food %></td>
+
+                                <% }) %>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Wellness Guidance -->
+
+            <h2 class="dashboard-section-title">
+                Weekly Wellness Guidance
+            </h2>
+
+            <div class="wellness-tip">
+
+                <div class="wellness-icon">🌿</div>
+
+                <div>
+
+                    <h3>Ayurvedic Guidance</h3>
+
+                    <p><%= plan.tip %></p>
+
+                </div>
+
+            </div>
+
+            <div class="wellness-tip">
+
+                <div class="wellness-icon">🎯</div>
+
+                <div>
+
+                    <h3>Your Health Goal</h3>
+
+                    <p><%= plan.goalTip %></p>
+
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+
+            <div class="diet-actions">
+
+                <button
+                    type="button"
+                    class="diet-button"
+                    onclick="window.print()">
+
+                    🖨️ Print Weekly Plan
+
+                </button>
+
+                <a href="/diet-chart"
+                   class="diet-button secondary">
+
+                    🥗 View Daily Diet Chart
+
+                </a>
+
+                <a href="/profile"
+                   class="diet-button secondary">
+
+                    ✏️ Update Profile
+
+                </a>
+
+            </div>
+
+            <p class="dashboard-footer">
+
+                This meal planner is for educational purposes.
+                Calorie targets are estimates and meal portions
+                have not been calculated. Consult a qualified
+                dietitian for personalized nutritional advice.
+
+            </p>
+
+        <% } %>
+
+    </main>
+
+</div>
+
+<!-- Interactive Day Selection -->
+
+<script>
+
+    const dayButtons = document.querySelectorAll(".day-button");
+
+    const dayPanels = document.querySelectorAll(".day-panel");
+
+    dayButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const selectedDay = button.dataset.day;
+
+            dayButtons.forEach(btn => {
+
+                btn.classList.remove("selected");
+
+                btn.setAttribute("aria-pressed", "false");
+
+            });
+
+            dayPanels.forEach(panel => {
+
+                panel.classList.remove("visible");
+
+            });
+
+            button.classList.add("selected");
+
+            button.setAttribute("aria-pressed", "true");
+
+            document
+                .getElementById("day-" + selectedDay)
+                .classList.add("visible");
+
+        });
+
+    });
+
+</script>
+
+</body>
+
+</html>

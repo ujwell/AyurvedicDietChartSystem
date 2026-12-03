@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator | AyurVeda</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <a href="/" class="sidebar-logo">🌿 AyurVeda</a>
+        <p class="sidebar-subtitle">Your Wellness Companion</p>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="/dashboard">🏠 Dashboard</a>
+            <a href="/profile">👤 My Profile</a>
+            <a href="/bmi" class="active">⚖️ BMI Calculator</a>
+            <a href="/dosha">🌿 Dosha Assessment</a>
+            <a href="/diet-chart">🥗 My Diet Chart</a>
+            <a href="/meal-planner">📅 Meal Planner</a>
+            <a href="/saved-charts">📋 Saved Charts</a>
+
+        </div>
+
+        <form action="/logout" method="POST" class="logout-form">
+            <button type="submit">🚪 Logout</button>
+        </form>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h2>BMI Calculator</h2>
+                <p>Understand your body mass index.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+                <span><%= user.name %></span>
+            </div>
+        </header>
+
+        <div class="bmi-grid">
+
+            <div class="bmi-card">
+
+                <h2>⚖️ Calculate Your BMI</h2>
+                <p>Enter your height and weight below.</p>
+
+                <form action="/bmi" method="POST" class="bmi-form">
+
+                    <label>Height (cm)</label>
+                    <input type="number"
+                           name="height"
+                           value="<%= user.height || '' %>"
+                           min="50"
+                           max="250"
+                           step="0.1"
+                           required>
+
+                    <label>Weight (kg)</label>
+                    <input type="number"
+                           name="weight"
+                           value="<%= user.weight || '' %>"
+                           min="10"
+                           max="350"
+                           step="0.1"
+                           required>
+
+                    <button type="submit">
+                        Calculate BMI →
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="bmi-card bmi-result">
+
+                <h2>Your BMI Result</h2>
+
+                <% if (user.bmi) { %>
+
+                    <%
+                        let category;
+                        let color;
+
+                        if (user.bmi < 18.5) {
+                            category = "Underweight";
+                            color = "#3498db";
+                        } else if (user.bmi < 25) {
+                            category = "Normal Weight";
+                            color = "#2e8b57";
+                        } else if (user.bmi < 30) {
+                            category = "Overweight";
+                            color = "#e69a17";
+                        } else {
+                            category = "Obesity";
+                            color = "#dc3545";
+                        }
+                    %>
+
+                    <div class="bmi-number"
+                         style="color: <%= color %>">
+                        <%= user.bmi.toFixed(2) %>
+                    </div>
+
+                    <div class="bmi-category"
+                         style="color: <%= color %>">
+                        <%= category %>
+                    </div>
+
+                    <div class="bmi-scale">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+
+                    <div class="bmi-labels">
+                        <span>Underweight</span>
+                        <span>Normal</span>
+                        <span>Overweight</span>
+                        <span>Obesity</span>
+                    </div>
+
+                    <p>Your BMI has been saved to your profile.</p>
+
+                <% } else { %>
+
+                    <div class="bmi-number">--</div>
+                    <p>Calculate your BMI to view your result.</p>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+        <div class="bmi-card bmi-reference">
+
+            <h2>Understanding BMI Categories</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>BMI Range</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Below 18.5</td>
+                        <td>Underweight</td>
+                    </tr>
+                    <tr>
+                        <td>18.5 – 24.9</td>
+                        <td>Normal Weight</td>
+                    </tr>
+                    <tr>
+                        <td>25 – 29.9</td>
+                        <td>Overweight</td>
+                    </tr>
+                    <tr>
+                        <td>30 and above</td>
+                        <td>Obesity</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                BMI is a general adult screening tool, not a
+                medical diagnosis or a complete measure of health.
+            </p>
+
+        </div>
+
+        <p class="dashboard-footer">
+            © 2026 AyurVeda | For educational purposes only.
+        </p>
+
+    </main>
+
+</div>
+
+</body>
+</html>

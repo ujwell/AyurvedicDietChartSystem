@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AyurVeda</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<script src="/js/main.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <a href="/" class="sidebar-logo">🌿 AyurVeda</a>
+
+        <p class="sidebar-subtitle">Your Wellness Companion</p>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="/dashboard" class="active">🏠 Dashboard</a>
+            <a href="/profile">👤 My Profile</a>
+            <a href="/bmi">⚖️ BMI Calculator</a>
+            <a href="/dosha">🌿 Dosha Assessment</a>
+            <a href="/diet-chart">🥗 My Diet Chart</a>
+            <a href="/meal-planner">📅 Meal Planner</a>
+            <a href="/saved-charts">📋 Saved Charts</a>
+
+            <% if (user.role === "admin") { %>
+
+                <p class="menu-label">ADMINISTRATION</p>
+
+                <a href="/admin/dashboard">
+                    🛡️ Admin Panel
+                </a>
+
+            <% } %>
+
+        </div>
+
+        <form action="/logout" method="POST" class="logout-form">
+
+            <button type="submit">🚪 Logout</button>
+
+        </form>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h2>Dashboard</h2>
+
+                <p>Manage your health and nutrition journey.</p>
+
+            </div>
+
+            <div class="user-info">
+
+                <div class="avatar">
+                    <%= name.charAt(0).toUpperCase() %>
+                </div>
+
+                <span><%= name %></span>
+
+            </div>
+
+        </header>
+
+        <!-- Personalized Welcome Banner -->
+
+        <section class="welcome-banner">
+
+            <span>🌿 YOUR WELLNESS JOURNEY</span>
+
+            <h1>Namaste, <%= name.split(" ")[0] %>!</h1>
+
+            <p><%= nextStep.message %></p>
+
+            <a href="<%= nextStep.url %>" class="welcome-btn">
+
+                <%= nextStep.label %> →
+
+            </a>
+
+        </section>
+
+        <!-- Profile Completion -->
+
+        <section class="profile-progress-card">
+
+            <div class="progress-heading">
+
+                <div>
+
+                    <span class="progress-label">
+                        YOUR WELLNESS JOURNEY
+                    </span>
+
+                    <h2>Profile Completion</h2>
+
+                    <p>
+                        Complete these milestones to unlock
+                        your personalized diet recommendations.
+                    </p>
+
+                </div>
+
+                <div class="progress-percentage">
+
+                    <%= progress %>%
+
+                </div>
+
+            </div>
+
+            <progress
+                class="wellness-progress"
+                value="<%= progress %>"
+                max="100"
+                aria-label="Profile completion">
+            </progress>
+
+            <div class="milestone-grid">
+
+                <div class="milestone completed">
+
+                    <span>✅</span>
+
+                    <div>
+                        <h4>Account Created</h4>
+                        <small>Completed</small>
+                    </div>
+
+                </div>
+
+                <a href="/profile"
+                   class="milestone <%= profileComplete ? 'completed' : '' %>">
+
+                    <span><%= profileComplete ? "✅" : "👤" %></span>
+
+                    <div>
+                        <h4>Health Profile</h4>
+                        <small>
+                            <%= profileComplete ? "Completed" : "Pending" %>
+                        </small>
+                    </div>
+
+                </a>
+
+                <a href="/bmi"
+                   class="milestone <%= bmiComplete ? 'completed' : '' %>">
+
+                    <span><%= bmiComplete ? "✅" : "⚖️" %></span>
+
+                    <div>
+                        <h4>BMI Calculation</h4>
+                        <small>
+                            <%= bmiComplete ? "Completed" : "Pending" %>
+                        </small>
+                    </div>
+
+                </a>
+
+                <a href="/dosha"
+                   class="milestone <%= doshaComplete ? 'completed' : '' %>">
+
+                    <span><%= doshaComplete ? "✅" : "🌿" %></span>
+
+                    <div>
+                        <h4>Dosha Assessment</h4>
+                        <small>
+                            <%= doshaComplete ? "Completed" : "Pending" %>
+                        </small>
+                    </div>
+
+                </a>
+
+            </div>
+
+            <% if (progress === 100) { %>
+
+                <div class="profile-complete-message">
+
+                    🎉 Congratulations! Your wellness profile is complete.
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <!-- Dynamic Health Overview -->
+
+        <h2 class="dashboard-section-title">
+
+            Your Health Overview
+
+        </h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">⚖️</div>
+
+                <p>Body Mass Index</p>
+
+                <h3>
+                    <%= user.bmi ? user.bmi.toFixed(2) : "Not Calculated" %>
+                </h3>
+
+                <a href="/bmi">View BMI →</a>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">🌿</div>
+
+                <p>Your Dosha</p>
+
+                <h3><%= user.dosha || "Not Assessed" %></h3>
+
+                <a href="/dosha">View Assessment →</a>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">🥗</div>
+
+                <p>Diet Plan Status</p>
+
+                <h3>
+
+                    <%= dietReady
+                        ? "Ready to Generate"
+                        : !profileComplete
+                        ? "Profile Required"
+                        : "Assessment Required" %>
+
+                </h3>
+
+                <a href="/diet-chart">View Diet Plan →</a>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">📋</div>
+
+                <p>Saved Diet Charts</p>
+
+                <h3><%= savedChartCount %></h3>
+
+                <a href="/saved-charts">View Charts →</a>
+
+            </div>
+
+        </div>
+
+        <!-- Nutrition Summary -->
+
+        <h2 class="dashboard-section-title">
+
+            Your Nutrition Summary
+
+        </h2>
+
+        <div class="nutrition-grid">
+
+            <div class="nutrition-card">
+
+                <span class="nutrition-icon">🔥</span>
+
+                <p>Daily Calorie Target</p>
+
+                <h2><%= dailyCalories ?? "N/A" %></h2>
+
+                <small>Estimated kcal/day</small>
+
+            </div>
+
+            <div class="nutrition-card">
+
+                <span class="nutrition-icon">🎯</span>
+
+                <p>Health Goal</p>
+
+                <h2><%= user.healthGoal || "Not Set" %></h2>
+
+                <small>Your nutrition objective</small>
+
+            </div>
+
+            <div class="nutrition-card">
+
+                <span class="nutrition-icon">🥗</span>
+
+                <p>Dietary Preference</p>
+
+                <h2><%= user.dietaryPreference || "Not Set" %></h2>
+
+                <small>Your preferred food choices</small>
+
+            </div>
+
+            <div class="nutrition-card">
+
+                <span class="nutrition-icon">🏃</span>
+
+                <p>Activity Level</p>
+
+                <h2><%= user.activityLevel || "Not Set" %></h2>
+
+                <small>Your daily activity</small>
+
+            </div>
+
+        </div>
+
+        <!-- Personalized Recommendation -->
+
+        <section class="recommendation-card">
+
+            <div class="recommendation-icon">✨</div>
+
+            <div class="recommendation-content">
+
+                <span>RECOMMENDED FOR YOU</span>
+
+                <h2><%= nextStep.label %></h2>
+
+                <p><%= nextStep.message %></p>
+
+            </div>
+
+            <a href="<%= nextStep.url %>"
+               class="diet-button">
+
+                Get Started →
+
+            </a>
+
+        </section>
+
+        <!-- Quick Actions -->
+
+        <h2 class="dashboard-section-title">Quick Actions</h2>
+
+        <div class="actions-grid">
+
+            <a href="/profile" class="action-card">
+
+                <span>👤</span>
+
+                <h3>
+                    <%= profileComplete
+                        ? "Update Your Profile"
+                        : "Complete Your Profile" %>
+                </h3>
+
+                <p>Manage your personal details and health preferences.</p>
+
+            </a>
+
+            <a href="/dosha" class="action-card">
+
+                <span>🌱</span>
+
+                <h3>
+                    <%= doshaComplete
+                        ? "Review Your Dosha"
+                        : "Discover Your Dosha" %>
+                </h3>
+
+                <p>Explore your traditional Ayurvedic body type.</p>
+
+            </a>
+
+            <a href="/diet-chart" class="action-card">
+
+                <span>🍲</span>
+
+                <h3>Create Diet Chart</h3>
+
+                <p>Explore personalized Ayurvedic meal suggestions.</p>
+
+            </a>
+
+            <a href="/meal-planner" class="action-card">
+
+                <span>📅</span>
+
+                <h3>Weekly Meal Planner</h3>
+
+                <p>Explore your personalized seven-day meal schedule.</p>
+
+            </a>
+
+        </div>
+
+        <!-- Personalized Wellness Tip -->
+
+        <div class="wellness-tip">
+
+            <div class="wellness-icon">💡</div>
+
+            <div>
+
+                <h3>Your Daily Wellness Tip</h3>
+
+                <p><%= wellnessTip %></p>
+
+            </div>
+
+        </div>
+
+        <p class="dashboard-footer">
+
+            © 2026 AyurVeda | For educational purposes only.
+            Calorie targets are estimates, not medical prescriptions.
+
+        </p>
+
+    </main>
+
+</div>
+
+</body>
+</html>

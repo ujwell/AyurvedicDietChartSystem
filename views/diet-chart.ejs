@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Diet Chart | AyurVeda</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <a href="/" class="sidebar-logo">🌿 AyurVeda</a>
+
+        <p class="sidebar-subtitle">
+            Your Wellness Companion
+        </p>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="/dashboard">🏠 Dashboard</a>
+
+            <a href="/profile">👤 My Profile</a>
+
+            <a href="/bmi">⚖️ BMI Calculator</a>
+
+            <a href="/dosha">🌿 Dosha Assessment</a>
+
+            <a href="/diet-chart" class="active">
+                🥗 My Diet Chart
+            </a>
+
+            <a href="/meal-planner">📅 Meal Planner</a>
+
+            <a href="/saved-charts">📋 Saved Charts</a>
+
+        </div>
+
+        <form action="/logout"
+              method="POST"
+              class="logout-form">
+
+            <button type="submit">🚪 Logout</button>
+
+        </form>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h2>My Diet Chart</h2>
+
+                <p>Personalized nutrition for your lifestyle.</p>
+
+            </div>
+
+            <div class="user-info">
+
+                <div class="avatar">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+
+                <span><%= user.name %></span>
+
+            </div>
+
+        </header>
+
+        <!-- Welcome Banner -->
+
+        <section class="welcome-banner">
+
+            <span>🌿 PERSONALIZED WELLNESS</span>
+
+            <h1>Your Ayurvedic Diet Chart</h1>
+
+            <p>
+                Discover meal suggestions tailored to your
+                Dosha, lifestyle and wellness goals.
+            </p>
+
+        </section>
+
+        <% if (message) { %>
+
+            <div class="diet-warning">
+
+                <h2>⚠️ Complete Your Information</h2>
+
+                <p><%= message %></p>
+
+                <div class="diet-actions">
+
+                    <a href="/profile" class="diet-button">
+                        Complete Profile
+                    </a>
+
+                    <a href="/dosha" class="diet-button">
+                        Take Dosha Assessment
+                    </a>
+
+                </div>
+
+            </div>
+
+        <% } %>
+
+        <% if (diet) { %>
+
+            <!-- Summary Cards -->
+
+            <h2 class="dashboard-section-title">
+                Your Nutrition Overview
+            </h2>
+
+            <div class="nutrition-grid">
+
+                <div class="nutrition-card">
+
+                    <span class="nutrition-icon">🌿</span>
+
+                    <p>Dominant Dosha</p>
+
+                    <h2><%= diet.dosha %></h2>
+
+                    <small>Ayurvedic Constitution</small>
+
+                </div>
+
+                <div class="nutrition-card">
+
+                    <span class="nutrition-icon">⚖️</span>
+
+                    <p>Body Mass Index</p>
+
+                    <h2><%= diet.bmi %></h2>
+
+                    <small>BMI Score</small>
+
+                </div>
+
+                <div class="nutrition-card">
+
+                    <span class="nutrition-icon">⚡</span>
+
+                    <p>Estimated BMR</p>
+
+                    <h2><%= diet.bmr ?? "N/A" %></h2>
+
+                    <small>kcal/day</small>
+
+                </div>
+
+                <div class="nutrition-card">
+
+                    <span class="nutrition-icon">🔥</span>
+
+                    <p>Estimated Daily Calories</p>
+
+                    <h2><%= diet.calories ?? "N/A" %></h2>
+
+                    <small>kcal/day</small>
+
+                </div>
+
+            </div>
+
+            <!-- User Preferences -->
+
+            <div class="diet-preferences">
+
+                <div>
+
+                    <span>🎯 HEALTH GOAL</span>
+
+                    <h3><%= diet.healthGoal %></h3>
+
+                </div>
+
+                <div>
+
+                    <span>🥗 DIETARY PREFERENCE</span>
+
+                    <h3><%= diet.dietaryPreference %></h3>
+
+                </div>
+
+                <div>
+
+                    <span>🏃 ACTIVITY LEVEL</span>
+
+                    <h3><%= diet.activityLevel || user.activityLevel %></h3>
+
+                </div>
+
+            </div>
+
+            <!-- Daily Meal Schedule -->
+
+            <h2 class="dashboard-section-title">
+                Your Daily Meal Schedule
+            </h2>
+
+            <p class="diet-description">
+                Suggested meals for a balanced daily routine.
+            </p>
+
+            <div class="meal-grid">
+
+                <% diet.meals.forEach(meal => { %>
+
+                    <article class="meal-card">
+
+                        <div class="meal-card-top">
+
+                            <div class="meal-icon">
+                                <%= meal.icon %>
+                            </div>
+
+                            <span class="meal-time">
+                                <%= meal.time %>
+                            </span>
+
+                        </div>
+
+                        <h3><%= meal.title %></h3>
+
+                        <p><%= meal.food %></p>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+            <!-- Food Recommendations -->
+
+            <h2 class="dashboard-section-title">
+                Food Recommendations
+            </h2>
+
+            <div class="food-recommendation-grid">
+
+                <section class="food-list recommended-foods">
+
+                    <h2>✅ Recommended Foods</h2>
+
+                    <p>
+                        Foods suggested for your Dosha.
+                    </p>
+
+                    <% diet.recommended.forEach(food => { %>
+
+                        <div class="food-item">
+
+                            <span>✓</span>
+
+                            <%= food %>
+
+                        </div>
+
+                    <% }) %>
+
+                </section>
+
+                <section class="food-list limited-foods">
+
+                    <h2>⚠️ Foods to Limit</h2>
+
+                    <p>
+                        Foods to consume in moderation.
+                    </p>
+
+                    <% diet.limit.forEach(food => { %>
+
+                        <div class="food-item">
+
+                            <span>−</span>
+
+                            <%= food %>
+
+                        </div>
+
+                    <% }) %>
+
+                </section>
+
+            </div>
+
+            <!-- Wellness Tips -->
+
+            <h2 class="dashboard-section-title">
+                Personalized Wellness Tips
+            </h2>
+
+            <div class="wellness-tip">
+
+                <div class="wellness-icon">🌿</div>
+
+                <div>
+
+                    <h3>Ayurvedic Guidance</h3>
+
+                    <p><%= diet.tip %></p>
+
+                </div>
+
+            </div>
+
+            <div class="wellness-tip">
+
+                <div class="wellness-icon">🎯</div>
+
+                <div>
+
+                    <h3>Your Health Goal</h3>
+
+                    <p><%= diet.goalTip %></p>
+
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+
+            <div class="diet-actions">
+                <% if (typeof isSavedChart === "undefined" || !isSavedChart) { %>
+
+    <form action="/diet-chart/save" method="POST">
+
+        <button type="submit" class="diet-button">
+
+            💾 Save Diet Chart
+
+        </button>
+
+    </form>
+
+<% } else { %>
+
+    <a href="/saved-charts" class="diet-button">
+
+        ← Back to Saved Charts
+
+    </a>
+
+<% } %>
+
+                <button
+                    class="diet-button"
+                    onclick="window.print()">
+
+                    🖨️ Print Diet Chart
+
+                </button>
+
+                <a href="/profile"
+                   class="diet-button secondary">
+
+                    ✏️ Update Profile
+
+                </a>
+
+                <a href="/dosha"
+                   class="diet-button secondary">
+
+                    🌿 Retake Assessment
+
+                </a>
+
+            </div>
+
+            <p class="dashboard-footer">
+
+                This chart is for educational purposes only.
+                Calorie requirements are estimates, and the
+                suggested meals are not portion-calculated.
+                Consult a qualified dietitian for individual
+                nutritional advice.
+
+            </p>
+
+        <% } %>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

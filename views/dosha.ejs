@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dosha Assessment | AyurVeda</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <a href="/" class="sidebar-logo">🌿 AyurVeda</a>
+        <p class="sidebar-subtitle">Your Wellness Companion</p>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="/dashboard">🏠 Dashboard</a>
+            <a href="/profile">👤 My Profile</a>
+            <a href="/bmi">⚖️ BMI Calculator</a>
+            <a href="/dosha" class="active">🌿 Dosha Assessment</a>
+            <a href="/diet-chart">🥗 My Diet Chart</a>
+            <a href="/meal-planner">📅 Meal Planner</a>
+            <a href="/saved-charts">📋 Saved Charts</a>
+
+        </div>
+
+        <form action="/logout" method="POST" class="logout-form">
+            <button type="submit">🚪 Logout</button>
+        </form>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h2>Dosha Assessment</h2>
+                <p>Discover your traditional Ayurvedic body type.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+                <span><%= user.name %></span>
+            </div>
+
+        </header>
+
+        <section class="welcome-banner">
+
+            <span>🌿 DISCOVER YOUR NATURE</span>
+
+            <h1>Find Your Ayurvedic Dosha</h1>
+
+            <p>
+                Answer these 10 simple questions to explore
+                your traditional Ayurvedic constitution.
+            </p>
+
+        </section>
+
+        <!-- Assessment Result -->
+
+        <% if (user.doshaAssessedAt) { %>
+
+            <section class="dosha-result">
+
+                <span>YOUR ASSESSMENT RESULT</span>
+
+                <h1><%= user.dosha %></h1>
+
+                <% if (user.dosha === "Vata") { %>
+                    <p>🌬️ Air & Space — Movement and creativity.</p>
+                <% } else if (user.dosha === "Pitta") { %>
+                    <p>🔥 Fire & Water — Energy and transformation.</p>
+                <% } else if (user.dosha === "Kapha") { %>
+                    <p>🌱 Earth & Water — Stability and nourishment.</p>
+                <% } else { %>
+                    <p>🌿 Your assessment has multiple equally dominant Doshas.</p>
+                <% } %>
+
+                <div class="dosha-score-grid">
+
+                    <div class="dosha-score vata-score">
+                        <h3>🌬️ Vata</h3>
+                        <strong><%= user.doshaScores.vata * 10 %>%</strong>
+                    </div>
+
+                    <div class="dosha-score pitta-score">
+                        <h3>🔥 Pitta</h3>
+                        <strong><%= user.doshaScores.pitta * 10 %>%</strong>
+                    </div>
+
+                    <div class="dosha-score kapha-score">
+                        <h3>🌱 Kapha</h3>
+                        <strong><%= user.doshaScores.kapha * 10 %>%</strong>
+                    </div>
+
+                </div>
+
+                <p>
+                    These percentages represent your questionnaire
+                    answers, not medical measurements.
+                </p>
+
+                <a href="#assessment" class="btn">
+                    Retake Assessment
+                </a>
+
+            </section>
+
+        <% } %>
+
+        <!-- Questionnaire -->
+
+        <h2 class="dashboard-section-title" id="assessment">
+            Dosha Questionnaire
+        </h2>
+
+        <%
+            const questions = [
+                {
+                    title: "What best describes your body structure?",
+                    options: [
+                        "Slim and light",
+                        "Medium and muscular",
+                        "Broad and sturdy"
+                    ]
+                },
+                {
+                    title: "What is your usual skin type?",
+                    options: [
+                        "Dry or rough",
+                        "Warm or sensitive",
+                        "Oily or smooth"
+                    ]
+                },
+                {
+                    title: "How would you describe your appetite?",
+                    options: [
+                        "Irregular",
+                        "Strong and frequent",
+                        "Steady and moderate"
+                    ]
+                },
+                {
+                    title: "What is your usual sleeping pattern?",
+                    options: [
+                        "Light or interrupted sleep",
+                        "Moderate sleep",
+                        "Deep and long sleep"
+                    ]
+                },
+                {
+                    title: "Which weather do you prefer?",
+                    options: [
+                        "Warm weather",
+                        "Cool weather",
+                        "Warm and dry weather"
+                    ]
+                },
+                {
+                    title: "How would you describe your energy?",
+                    options: [
+                        "Variable energy",
+                        "Intense and focused",
+                        "Steady and consistent"
+                    ]
+                },
+                {
+                    title: "How do you usually respond to stress?",
+                    options: [
+                        "Worry or restlessness",
+                        "Frustration or irritation",
+                        "Withdrawal or inactivity"
+                    ]
+                },
+                {
+                    title: "How would you describe your digestion?",
+                    options: [
+                        "Variable or irregular",
+                        "Usually strong",
+                        "Usually slow"
+                    ]
+                },
+                {
+                    title: "What is your usual walking pace?",
+                    options: [
+                        "Fast and irregular",
+                        "Purposeful and moderate",
+                        "Slow and relaxed"
+                    ]
+                },
+                {
+                    title: "How would you describe your personality?",
+                    options: [
+                        "Creative and enthusiastic",
+                        "Focused and ambitious",
+                        "Calm and patient"
+                    ]
+                }
+            ];
+
+            const doshaValues = ["vata", "pitta", "kapha"];
+        %>
+
+        <form action="/dosha" method="POST">
+
+            <% questions.forEach((question, index) => { %>
+
+                <div class="question-card">
+
+                    <span class="question-number">
+                        QUESTION <%= index + 1 %> OF 10
+                    </span>
+
+                    <h3>
+                        <%= index + 1 %>. <%= question.title %>
+                    </h3>
+
+                    <% question.options.forEach((option, optionIndex) => { %>
+
+                        <label class="dosha-option">
+
+                            <input
+                                type="radio"
+                                name="q<%= index + 1 %>"
+                                value="<%= doshaValues[optionIndex] %>"
+                                required
+                            >
+
+                            <span><%= option %></span>
+
+                        </label>
+
+                    <% }) %>
+
+                </div>
+
+            <% }) %>
+
+            <button type="submit" class="dosha-submit">
+                🌿 Discover My Dosha →
+            </button>
+
+        </form>
+
+        <p class="dashboard-footer">
+            This assessment is for educational purposes only.
+            It is not a medically validated diagnostic tool.
+        </p>
+
+    </main>
+
+</div>
+
+</body>
+</html>

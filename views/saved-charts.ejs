@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Saved Charts | AyurVeda</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <a href="/" class="sidebar-logo">🌿 AyurVeda</a>
+
+        <p class="sidebar-subtitle">
+            Your Wellness Companion
+        </p>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="/dashboard">🏠 Dashboard</a>
+
+            <a href="/profile">👤 My Profile</a>
+
+            <a href="/bmi">⚖️ BMI Calculator</a>
+
+            <a href="/dosha">🌿 Dosha Assessment</a>
+
+            <a href="/diet-chart">🥗 My Diet Chart</a>
+
+            <a href="/meal-planner">📅 Meal Planner</a>
+
+            <a href="/saved-charts" class="active">
+                📋 Saved Charts
+            </a>
+
+        </div>
+
+        <form action="/logout"
+              method="POST"
+              class="logout-form">
+
+            <button type="submit">🚪 Logout</button>
+
+        </form>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h2>Saved Diet Charts</h2>
+
+                <p>Manage your personalized diet plans.</p>
+
+            </div>
+
+            <div class="user-info">
+
+                <div class="avatar">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+
+                <span><%= user.name %></span>
+
+            </div>
+
+        </header>
+
+        <section class="welcome-banner">
+
+            <span>📋 YOUR WELLNESS COLLECTION</span>
+
+            <h1>Your Saved Diet Charts</h1>
+
+            <p>
+                Access and manage your previously generated
+                Ayurvedic diet plans anytime.
+            </p>
+
+        </section>
+
+        <% if (success) { %>
+
+            <div class="chart-alert success-alert">
+
+                ✅ Your diet chart has been saved successfully!
+
+            </div>
+
+        <% } %>
+
+        <% if (deleted) { %>
+
+            <div class="chart-alert success-alert">
+
+                ✅ Diet chart deleted successfully.
+
+            </div>
+
+        <% } %>
+
+        <div class="saved-charts-heading">
+
+            <div>
+
+                <h2>Your Collection</h2>
+
+                <p>
+                    <%= charts.length %> saved diet chart(s)
+                </p>
+
+            </div>
+
+            <a href="/diet-chart" class="diet-button">
+
+                + Generate New Chart
+
+            </a>
+
+        </div>
+
+        <% if (charts.length === 0) { %>
+
+            <div class="empty-charts">
+
+                <div class="empty-chart-icon">📋</div>
+
+                <h2>No Saved Diet Charts Yet</h2>
+
+                <p>
+                    Generate your personalized Ayurvedic diet
+                    chart and save it to your collection.
+                </p>
+
+                <a href="/diet-chart" class="diet-button">
+
+                    🌿 Generate My Diet Chart
+
+                </a>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="saved-charts-grid">
+
+                <% charts.forEach(chart => { %>
+
+                    <article class="saved-chart-card">
+
+                        <div class="saved-chart-top">
+
+                            <div class="saved-chart-icon">
+
+                                🥗
+
+                            </div>
+
+                            <span class="saved-chart-badge">
+
+                                <%= chart.dosha %>
+
+                            </span>
+
+                        </div>
+
+                        <h2><%= chart.dosha %> Diet Plan</h2>
+
+                        <p class="saved-chart-date">
+
+                            📅 Saved on
+
+                            <%= new Date(chart.createdAt)
+                                .toLocaleDateString("en-IN", {
+                                    day: "numeric",
+                                    month: "long",
+                                    year: "numeric"
+                                }) %>
+
+                        </p>
+
+                        <div class="saved-chart-stats">
+
+                            <div>
+
+                                <span>Daily Calories</span>
+
+                                <strong>
+                                    <%= chart.calories ?? "N/A" %>
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>BMI</span>
+
+                                <strong><%= chart.bmi %></strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="saved-chart-details">
+
+                            <p>
+
+                                🎯 <%= chart.healthGoal %>
+
+                            </p>
+
+                            <p>
+
+                                🥗 <%= chart.dietaryPreference %>
+
+                            </p>
+
+                            <p>
+
+                                🍽️ <%= chart.meals.length %> Daily Meals
+
+                            </p>
+
+                        </div>
+
+                        <div class="saved-chart-actions">
+
+                            <a href="/saved-charts/<%= chart._id %>"
+                               class="diet-button">
+
+                                View Chart →
+
+                            </a>
+
+                            <form
+                                action="/saved-charts/<%= chart._id %>/delete"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this diet chart?');">
+
+                                <button type="submit"
+                                        class="delete-chart-button">
+
+                                    🗑️ Delete
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+        <p class="dashboard-footer">
+
+            🌿 AyurVeda — Your Personalized Wellness Companion
+
+        </p>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | AyurVeda</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <a href="/" class="sidebar-logo">🌿 AyurVeda</a>
+
+        <p class="sidebar-subtitle">
+            Administration Panel
+        </p>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">ADMINISTRATION</p>
+
+            <a href="/admin/dashboard" class="active">
+                📊 Admin Dashboard
+            </a>
+
+            <a href="#user-management">
+                👥 User Management
+            </a>
+
+            <a href="#dosha-analytics">
+                📈 Dosha Analytics
+            </a>
+
+            <p class="menu-label">ACCOUNT</p>
+
+            <a href="/dashboard">
+                🏠 User Dashboard
+            </a>
+
+            <a href="/profile">
+                👤 My Profile
+            </a>
+
+        </div>
+
+        <form action="/logout"
+              method="POST"
+              class="logout-form">
+
+            <button type="submit">🚪 Logout</button>
+
+        </form>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h2>Admin Dashboard</h2>
+
+                <p>Monitor and manage your AyurVeda platform.</p>
+
+            </div>
+
+            <div class="user-info">
+
+                <div class="avatar">
+                    <%= admin.name.charAt(0).toUpperCase() %>
+                </div>
+
+                <span><%= admin.name %></span>
+
+                <span class="admin-badge">ADMIN</span>
+
+            </div>
+
+        </header>
+
+        <section class="welcome-banner">
+
+            <span>🛡️ ADMIN CONTROL PANEL</span>
+
+            <h1>Welcome, Administrator!</h1>
+
+            <p>
+                Monitor platform activity, registered users,
+                diet charts and Dosha assessment statistics.
+            </p>
+
+        </section>
+
+        <!-- Platform Statistics -->
+
+        <h2 class="dashboard-section-title">
+            Platform Overview
+        </h2>
+
+        <div class="nutrition-grid">
+
+            <div class="nutrition-card">
+
+                <span class="nutrition-icon">👥</span>
+
+                <p>Total Registered Users</p>
+
+                <h2><%= stats.totalUsers %></h2>
+
+                <small>Registered accounts</small>
+
+            </div>
+
+            <div class="nutrition-card">
+
+                <span class="nutrition-icon">📋</span>
+
+                <p>Saved Diet Charts</p>
+
+                <h2><%= stats.totalCharts %></h2>
+
+                <small>Charts stored in MongoDB</small>
+
+            </div>
+
+            <div class="nutrition-card">
+
+                <span class="nutrition-icon">🌿</span>
+
+                <p>Completed Assessments</p>
+
+                <h2><%= stats.assessedUsers %></h2>
+
+                <small>Users with Dosha results</small>
+
+            </div>
+
+            <div class="nutrition-card">
+
+                <span class="nutrition-icon">📈</span>
+
+                <p>Assessment Completion</p>
+
+                <h2>
+                    <%= stats.totalUsers > 0
+                        ? Math.round(
+                            stats.assessedUsers /
+                            stats.totalUsers * 100
+                          )
+                        : 0 %>%
+                </h2>
+
+                <small>Platform engagement</small>
+
+            </div>
+
+        </div>
+
+        <!-- Dosha Analytics -->
+
+        <h2 class="dashboard-section-title"
+            id="dosha-analytics">
+
+            Dosha Distribution
+
+        </h2>
+
+        <div class="admin-analytics">
+
+            <div class="admin-dosha-card vata-score">
+
+                <span>🌬️</span>
+
+                <h3>Vata</h3>
+
+                <strong><%= stats.vataUsers %></strong>
+
+                <p>Registered users</p>
+
+            </div>
+
+            <div class="admin-dosha-card pitta-score">
+
+                <span>🔥</span>
+
+                <h3>Pitta</h3>
+
+                <strong><%= stats.pittaUsers %></strong>
+
+                <p>Registered users</p>
+
+            </div>
+
+            <div class="admin-dosha-card kapha-score">
+
+                <span>🌱</span>
+
+                <h3>Kapha</h3>
+
+                <strong><%= stats.kaphaUsers %></strong>
+
+                <p>Registered users</p>
+
+            </div>
+
+            <div class="admin-dosha-card mixed-score">
+
+                <span>🌿</span>
+
+                <h3>Mixed</h3>
+
+                <strong><%= stats.mixedUsers %></strong>
+
+                <p>Registered users</p>
+
+            </div>
+
+        </div>
+
+        <!-- User Management -->
+
+        <h2 class="dashboard-section-title"
+            id="user-management">
+
+            User Management
+
+        </h2>
+
+        <div class="admin-user-header">
+
+            <p>
+                View up to 100 recently registered users.
+            </p>
+
+            <input
+                type="search"
+                id="userSearch"
+                placeholder="🔍 Search users..."
+                aria-label="Search registered users">
+
+        </div>
+
+        <div class="weekly-table-wrapper">
+
+            <table class="weekly-table admin-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>S.No.</th>
+
+                        <th>Name</th>
+
+                        <th>Email</th>
+
+                        <th>Role</th>
+
+                        <th>Dosha</th>
+
+                        <th>Registered On</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="userTable">
+
+                    <% users.forEach((user, index) => { %>
+
+                        <tr>
+
+                            <td><%= index + 1 %></td>
+
+                            <td><%= user.name %></td>
+
+                            <td><%= user.email %></td>
+
+                            <td>
+
+                                <span class="role-badge <%= user.role === 'admin' ? 'role-admin' : 'role-user' %>">
+
+                                    <%= user.role %>
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                <%= user.dosha || "Not assessed" %>
+                            </td>
+
+                            <td>
+
+                                <%= new Date(user.createdAt)
+                                    .toLocaleDateString("en-IN") %>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="dashboard-footer">
+
+            🛡️ AyurVeda Administration — Authorized Access Only
+
+        </p>
+
+    </main>
+
+</div>
+
+<script>
+
+    const searchInput = document.getElementById("userSearch");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase();
+
+        const rows = document.querySelectorAll("#userTable tr");
+
+        rows.forEach(row => {
+
+            const text = row.textContent.toLowerCase();
+
+            row.style.display = text.includes(searchValue)
+                ? ""
+                : "none";
+
+        });
+
+    });
+
+</script>
+
+</body>
+
+</html>

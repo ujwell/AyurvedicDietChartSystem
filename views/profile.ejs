@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | AyurVeda</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="profile-layout">
+
+    <!-- Sidebar -->
+    <aside class="profile-sidebar">
+
+        <h2>🌿 AyurVeda</h2>
+        <p>Your Wellness Companion</p>
+
+        <div class="profile-menu">
+
+            <span class="menu-label">MAIN MENU</span>
+
+            <a href="/dashboard">🏠 Dashboard</a>
+            <a href="/profile" class="active">👤 My Profile</a>
+            <a href="/bmi">⚖️ BMI Calculator</a>
+            <a href="/dosha">🌿 Dosha Assessment</a>
+            <a href="/diet-chart">🥗 My Diet Chart</a>
+            <a href="/meal-planner">🗓️ Meal Planner</a>
+            <a href="/saved-charts">📋 Saved Charts</a>
+
+        </div>
+
+        <form action="/logout" method="POST">
+            <button class="profile-logout" type="submit">
+                🚪 Logout
+            </button>
+        </form>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="profile-main">
+
+        <div class="profile-header">
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal and wellness information.</p>
+            </div>
+
+            <div class="profile-user">
+                <span class="profile-avatar">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </span>
+
+                <strong><%= user.name %></strong>
+            </div>
+        </div>
+
+        <% if (success) { %>
+            <div class="profile-success">
+                ✓ Your profile has been updated successfully!
+            </div>
+        <% } %>
+
+        <div class="profile-banner">
+            <h2>🌿 Your Wellness Profile</h2>
+            <p>
+                Complete your profile to explore personalized
+                Ayurvedic diet recommendations.
+            </p>
+        </div>
+
+        <form action="/profile" method="POST">
+
+            <!-- Personal Information -->
+            <section class="profile-card">
+
+                <h2>👤 Personal Information</h2>
+                <p>Tell us a little about yourself.</p>
+
+                <div class="profile-grid">
+
+                    <div class="profile-field">
+                        <label>Full Name</label>
+                        <input type="text"
+                               name="name"
+                               value="<%= user.name %>"
+                               required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Email Address</label>
+                        <input type="email"
+                               value="<%= user.email %>"
+                               readonly>
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Age</label>
+                        <input type="number"
+                               name="age"
+                               min="18"
+                               max="120"
+                               value="<%= user.age || '' %>"
+                               placeholder="Enter your age"
+                               required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Gender</label>
+
+                        <select name="gender">
+
+                            <% ["Not specified", "Male", "Female", "Other"].forEach(option => { %>
+
+                                <option value="<%= option %>"
+                                    <%= user.gender === option ? "selected" : "" %>>
+                                    <%= option %>
+                                </option>
+
+                            <% }) %>
+
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Health Measurements -->
+            <section class="profile-card">
+
+                <h2>⚖️ Health Measurements</h2>
+                <p>Provide your measurements to calculate your BMI.</p>
+
+                <div class="profile-grid">
+
+                    <div class="profile-field">
+                        <label>Height (cm)</label>
+                        <input type="number"
+                               name="height"
+                               min="50"
+                               max="250"
+                               step="0.1"
+                               value="<%= user.height || '' %>"
+                               placeholder="Example: 175"
+                               required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Weight (kg)</label>
+                        <input type="number"
+                               name="weight"
+                               min="10"
+                               max="500"
+                               step="0.1"
+                               value="<%= user.weight || '' %>"
+                               placeholder="Example: 65"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="profile-bmi">
+                    <span>Your Current BMI</span>
+
+                    <h2>
+                        <%= user.bmi || "Not Calculated" %>
+                    </h2>
+
+                    <p>
+                        BMI is automatically calculated when you save.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- Lifestyle Preferences -->
+            <section class="profile-card">
+
+                <h2>🥗 Lifestyle & Dietary Preferences</h2>
+
+                <p>
+                    Help us understand your daily routine and wellness goals.
+                </p>
+
+                <div class="profile-grid">
+
+                    <div class="profile-field">
+                        <label>Activity Level</label>
+
+                        <select name="activityLevel">
+
+                            <% ["Sedentary", "Light", "Moderate", "Active"].forEach(option => { %>
+
+                                <option value="<%= option %>"
+                                    <%= user.activityLevel === option ? "selected" : "" %>>
+                                    <%= option %>
+                                </option>
+
+                            <% }) %>
+
+                        </select>
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Dietary Preference</label>
+
+                        <select name="dietaryPreference">
+
+                            <% ["Vegetarian", "Non-vegetarian", "Vegan"].forEach(option => { %>
+
+                                <option value="<%= option %>"
+                                    <%= user.dietaryPreference === option ? "selected" : "" %>>
+                                    <%= option %>
+                                </option>
+
+                            <% }) %>
+
+                        </select>
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Health Goal</label>
+
+                        <select name="healthGoal">
+
+                            <% ["Weight Loss", "Weight Gain", "Maintenance"].forEach(option => { %>
+
+                                <option value="<%= option %>"
+                                    <%= user.healthGoal === option ? "selected" : "" %>>
+                                    <%= option %>
+                                </option>
+
+                            <% }) %>
+
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="profile-actions">
+
+                <a href="/dashboard" class="profile-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="profile-save">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+</html>
